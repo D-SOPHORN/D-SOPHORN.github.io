@@ -299,16 +299,8 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8p
 <body>
 
 <script>
-// Pick the mode before anything paints: saved choice, else the viewer's app theme, else the system setting.
-(function () {
-  var m = null;
-  try { m = localStorage.getItem("ds-mode"); } catch (e) {}
-  if (m !== "dark" && m !== "light") {
-    var host = document.documentElement.getAttribute("data-theme");
-    m = host === "dark" || host === "light" ? host : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  }
-  document.documentElement.setAttribute("data-mode", m);
-})();
+// Every visit opens in dark mode; the toggle still switches for this visit.
+document.documentElement.setAttribute("data-mode", "dark");
 </script>
 <div class="light" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
 
